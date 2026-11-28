@@ -700,11 +700,11 @@ $ cal(H)_("Q2")(bold(a), bold(b)) = sum_(i,j) macron(M)_(i j) a_i b_j + P_("bloc
 
 [12] Vovk V, Gammerman A, Shafer G, *Algorithmic Learning in a Random World* (2nd ed.)[M], Cham: Springer, 2022.
 
-[13] Google, Gemini 2.5 Pro, Google LLC, 2026-11-26--2026-11-27.
+[13] Google DeepMind, Gemini 4 Carbon, Google LLC, 2026-11-26--2026-11-28.
 
-[14] DeepSeek, DeepSeek-R1-0528, DeepSeek, 2026-11-26--2026-11-27.
+[14] DeepSeek, DeepSeek-V4-Pro, DeepSeek, 2026-11-26--2026-11-28.
 
-[15] OpenAI, ChatGPT (Web Version), OpenAI, 2026-11-26--2026-11-27.
+[15] OpenAI, ChatGPT (GPT-6.2 Astra), OpenAI, 2026-11-26--2026-11-28.
 
 // =============================================================================
 // 附录（与英文正稿 Appendix A & B 对应；完整源码见英文正稿 Appendix C 及压缩包）
@@ -740,7 +740,7 @@ $ cal(H)_("Q2")(bold(a), bold(b)) = sum_(i,j) macron(M)_(i j) a_i b_j + P_("bloc
       [`v3_q2_blind_12`], [0], [-1000.0], [(1, 1, 1)], [OK], [*FEASIBLE: $"SrTaO"_2"N"$*], [0.257617], [2],
       [`v3_q2_blind_12`], [1], [-992.0], [(1, 1, 1)], [OK], [*FEASIBLE: $"CaNbO"_2"N"$*], [0.380890], [6],
       [`v3_q2_blind_12`], [2], [-968.0], [(1, 1, 1)], [OK], [*FEASIBLE: $"YNbO"_2"N"$*], [12.769992], [64],
-      [`v3_q2_blind_12`], [3--9], [-920.0.. -896.0], [(2,1,1)/(1,1,1)\* / 0-hot], [OK], [INFEASIBLE（池掩码/独热未过，7 条）], [—], [—],
+      [`v3_q2_blind_12`], [3--9], [-920.0 ～ -896.0], [(2,1,1)/(1,1,1)\* / 0-hot], [OK], [INFEASIBLE（池掩码/独热未过，7 条）], [—], [—],
       table.hline(stroke: 0.5pt),
       [`v3_q3_comp_18`], [0], [-1468.0], [(1, 1, 1)], [OK], [*FEASIBLE: $"SrTaO"_2"N"$*], [0.257617], [2],
       [`v3_q3_comp_18`], [1], [-1468.0], [(1, 1, 1)], [OK], [*FEASIBLE: $"SrNbO"_2"N"$*], [0.414431], [7],
@@ -765,7 +765,7 @@ $ cal(H)_("Q2")(bold(a), bold(b)) = sum_(i,j) macron(M)_(i j) a_i b_j + P_("bloc
       [`v3_q3_anova_25`], [0], [-1992.0], [(1, 1, 1)], [OK], [*FEASIBLE: $"SrTaO"_2"N"$*], [0.257617], [2],
       [`v3_q3_anova_25`], [1], [-1992.0], [(1, 1, 1)], [OK], [*FEASIBLE: $"CaTaO"_2"N"$*], [0.265979], [4],
       [`v3_q3_anova_25`], [2], [-1992.0], [(1, 1, 1)], [OK], [*FEASIBLE: $"BaTaO"_2"N"$*], [0.261166], [3],
-      [`v3_q3_anova_25`], [3--9], [-1976.0.. -1944.0], [(2,1,1)/(1,2,1)/(1,1,0)/0-hot], [OK], [INFEASIBLE（7 条）], [—], [—],
+      [`v3_q3_anova_25`], [3--9], [-1976.0 ～ -1944.0], [(2,1,1)/(1,2,1)/(1,1,0)/0-hot], [OK], [INFEASIBLE（7 条）], [—], [—],
       table.hline(stroke: 1.1pt),
     )
   },

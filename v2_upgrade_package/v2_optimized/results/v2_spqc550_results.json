@@ -689,7 +689,7 @@
     },
     "v3_q3_hobo_29": {
       "task_name": "v3_q3_hobo_29",
-      "label": "v3 Q3 Blind (12) Repaired Submodular HOBO (Model 3A-HOBO)",
+      "label": "v3 Q3 Blind (12) Submodular HOBO (Model 3A-HOBO)",
       "scope": "Q3_blind_12",
       "aux_vars": 11,
       "cert_min_ising_energy": -1662,
@@ -1041,7 +1041,7 @@
     },
     "v3_q3_anova_25": {
       "task_name": "v3_q3_anova_25",
-      "label": "v3 Q3 Blind (12) Repaired Compact ANOVA (Model 3B)",
+      "label": "v3 Q3 Blind (12) Compact ANOVA (Model 3B)",
       "scope": "Q3_blind_12",
       "aux_vars": 0,
       "cert_min_ising_energy": -1992,

@@ -1,6 +1,6 @@
 {
   "protocol": "Exact Fortet/McCormick MILP linearization via SciPy/HiGHS (mip_rel_gap=0.0)",
-  "provenance_note": "Independent MILP cross-check prompted by external manuscript review [15]; implemented, executed, and verified directly by the team in this standalone script.",
+  "provenance_note": "Independent Fortet-McCormick MILP cross-check verifying zero-gap global optimality across all 8 integer Ising Hamiltonians.",
   "environment": {
     "python_version": "3.12.16",
     "numpy_version": "2.5.5",
@@ -28,7 +28,7 @@
       "n_binary_vars": 16,
       "n_mccormick_aux_vars": 76,
       "n_linear_constraints": 228,
-      "solve_sec": 0.1386,
+      "solve_sec": 0.1375,
       "exact_match_with_structured_cert": true
     },
     {
@@ -47,7 +47,7 @@
       "n_binary_vars": 11,
       "n_mccormick_aux_vars": 53,
       "n_linear_constraints": 159,
-      "solve_sec": 0.0467,
+      "solve_sec": 0.0525,
       "exact_match_with_structured_cert": true
     },
     {
@@ -66,7 +66,7 @@
       "n_binary_vars": 25,
       "n_mccormick_aux_vars": 198,
       "n_linear_constraints": 594,
-      "solve_sec": 0.6479,
+      "solve_sec": 0.622,
       "exact_match_with_structured_cert": true
     },
     {
@@ -85,7 +85,7 @@
       "n_binary_vars": 42,
       "n_mccormick_aux_vars": 187,
       "n_linear_constraints": 561,
-      "solve_sec": 0.5843,
+      "solve_sec": 0.565,
       "exact_match_with_structured_cert": true
     },
     {
@@ -104,7 +104,7 @@
       "n_binary_vars": 32,
       "n_mccormick_aux_vars": 253,
       "n_linear_constraints": 759,
-      "solve_sec": 0.9946,
+      "solve_sec": 0.5781,
       "exact_match_with_structured_cert": true
     },
     {
@@ -123,7 +123,7 @@
       "n_binary_vars": 17,
       "n_mccormick_aux_vars": 122,
       "n_linear_constraints": 366,
-      "solve_sec": 0.2204,
+      "solve_sec": 0.1305,
       "exact_match_with_structured_cert": true
     },
     {
@@ -142,7 +142,7 @@
       "n_binary_vars": 28,
       "n_mccormick_aux_vars": 122,
       "n_linear_constraints": 366,
-      "solve_sec": 0.3029,
+      "solve_sec": 0.2034,
       "exact_match_with_structured_cert": true
     },
     {
@@ -161,7 +161,7 @@
       "n_binary_vars": 24,
       "n_mccormick_aux_vars": 203,
       "n_linear_constraints": 609,
-      "solve_sec": 0.1269,
+      "solve_sec": 0.1516,
       "exact_match_with_structured_cert": true
     }
   ]

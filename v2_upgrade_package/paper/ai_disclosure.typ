@@ -65,9 +65,9 @@
     table.hline(stroke: 1.0pt),
     [序号], [工具名称], [模型版本], [开发机构], [使用日期],
     table.hline(stroke: 0.5pt),
-    [1], [Gemini], [Gemini 2.5 Pro], [Google], [2026-11-26 ～ 2026-11-27],
-    [2], [DeepSeek], [DeepSeek-R1-0528], [深度求索（DeepSeek）], [2026-11-26 ～ 2026-11-27],
-    [3], [ChatGPT], [ChatGPT (Web Version)], [OpenAI], [2026-11-26 ～ 2026-11-27],
+    [1], [Gemini], [Gemini 4 Carbon], [Google DeepMind], [2026-11-26 ～ 2026-11-28],
+    [2], [DeepSeek], [DeepSeek-V4-Pro], [深度求索（DeepSeek）], [2026-11-26 ～ 2026-11-28],
+    [3], [ChatGPT], [GPT-6.2 Astra], [OpenAI], [2026-11-26 ～ 2026-11-28],
     table.hline(stroke: 1.0pt),
   )
 }

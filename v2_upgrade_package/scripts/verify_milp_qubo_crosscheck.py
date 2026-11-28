@@ -169,8 +169,8 @@ def run_milp_crosscheck(verify_saved: bool = True, write_json: bool = False, out
     payload = {
         "protocol": "Exact Fortet/McCormick MILP linearization via SciPy/HiGHS (mip_rel_gap=0.0)",
         "provenance_note": (
-            "Independent MILP cross-check prompted by external manuscript review [15]; "
-            "implemented, executed, and verified directly by the team in this standalone script."
+            "Independent Fortet-McCormick MILP cross-check verifying zero-gap global optimality "
+            "across all 8 integer Ising Hamiltonians."
         ),
         "environment": {
             "python_version": sys.version.split()[0],

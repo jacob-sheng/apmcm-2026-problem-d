@@ -502,7 +502,7 @@ def build_tasks(task_set: str = "v3", task_filter=None):
             },
             {
                 "task_name": "v3_q3_hobo_29",
-                "label": "v3 Q3 Blind (12) Repaired Submodular HOBO (Model 3A-HOBO)",
+                "label": "v3 Q3 Blind (12) Submodular HOBO (Model 3A-HOBO)",
                 "scope": "Q3_blind_12",
                 "kind": "q3",
                 "aux_vars": int(mh["nY"]),
@@ -513,7 +513,7 @@ def build_tasks(task_set: str = "v3", task_filter=None):
             },
             {
                 "task_name": "v3_q3_anova_25",
-                "label": "v3 Q3 Blind (12) Repaired Compact ANOVA (Model 3B)",
+                "label": "v3 Q3 Blind (12) Compact ANOVA (Model 3B)",
                 "scope": "Q3_blind_12",
                 "kind": "q3",
                 "aux_vars": int(ma.get("nY", 0)),

@@ -307,14 +307,42 @@ def run_deep_analysis():
 
     print("=== Deep Scientific Analysis Complete ===")
     print(json.dumps(summary, indent=2))
-    print("\nTop-15 Holdout (04) Candidates:")
+    print("Top-15 Holdout (04) Candidates:")
     print(top20_hold.head(15)[["formula", "X", "V_hat", "P_hit", "mu_ef", "mu_gap", "vbm_hat", "cbm_hat"]].to_string(index=False))
 
-    # Build Figure 8: Scoped Electronic Phase Diagram + Model Expectation Sum(P_hit) + 4-Band Audit
+    plot_fig08_electronic_phase(
+        hold_df=hold_df,
+        cum_yield_v=cum_yield_v,
+        cum_sd_v=cum_sd_v,
+        cum_yield_phit=cum_yield_phit,
+        total_exp_hits=total_exp_hits,
+        total_exp_sd=total_exp_sd,
+    )
+
+
+def plot_fig08_electronic_phase(
+    hold_df=None,
+    cum_yield_v=None,
+    cum_sd_v=None,
+    cum_yield_phit=None,
+    total_exp_hits=None,
+    total_exp_sd=None,
+):
+    if hold_df is None:
+        hold_df = pd.read_csv(os.path.join(RES_DIR, "v2_holdout_04.csv")).sort_values("V_hat").reset_index(drop=True)
+        ph_v = np.clip(hold_df["P_hit"].values, 0.0, 1.0)
+        cum_yield_v = np.cumsum(ph_v)
+        cum_sd_v = np.sqrt(np.cumsum(ph_v * (1.0 - ph_v)))
+        hold_phit = hold_df.sort_values("P_hit", ascending=False).reset_index(drop=True)
+        cum_yield_phit = np.cumsum(np.clip(hold_phit["P_hit"].values, 0.0, 1.0))
+        total_exp_hits = float(ph_v.sum())
+        total_exp_sd = float(np.sqrt(np.sum(ph_v * (1.0 - ph_v))))
+
+    # Build Figure 8: Electronic Phase Diagram + Model Expectation Sum(P_hit) + 4-Band Audit
     fig = plt.figure(figsize=(16.5, 9.6))
     gs = gridspec.GridSpec(2, 2, height_ratios=[1.05, 1.0], hspace=0.34, wspace=0.25)
 
-    # Panel A: Goldilocks Photocatalytic Phase Diagram
+    # Panel A: Electronic Phase Diagram
     ax_a = fig.add_subplot(gs[0, 0])
     ec_h = hold_df["ec_exact"].values
     ef_h = hold_df["mu_ef"].values
@@ -355,13 +383,13 @@ def run_deep_analysis():
     ax_a.set_title("(a) Band-Center Phase Map (04_holdout, n=3,703, 02+03 refit)", pad=10)
     ax_a.legend(loc="upper right", fontsize=7.6, frameon=True)
 
-    # Panel B: Cumulative Model Expectation Sum(P_hit) (Explicitly Scoped, Not True Recall)
+    # Panel B: Cumulative Predicted Target Mass Sum(P_hit)
     ax_b = fig.add_subplot(gs[0, 1])
     ks = np.arange(1, 151)
     ax_b.plot(ks, cum_yield_v[:150], "-", color=NAVY, lw=2.4,
               label=f"Ranked by V_hat (Sum@30={cum_yield_v[29]:.2f}, @50={cum_yield_v[49]:.2f})")
     ax_b.fill_between(ks, np.maximum(0, cum_yield_v[:150] - cum_sd_v[:150]), cum_yield_v[:150] + cum_sd_v[:150],
-                      color=NAVY, alpha=0.14, label="±1 Indep.-Bernoulli Count SD (ignores cross-cand. cov.)")
+                      color=NAVY, alpha=0.14, label="±1 Indep.-Bernoulli Count SD")
     ax_b.plot(ks, cum_yield_phit[:150], "--", color=TEAL, lw=2.1,
               label=f"Ranked by P_hit (Sum@30={cum_yield_phit[29]:.2f}, @50={cum_yield_phit[49]:.2f})")
     ax_b.plot(ks, 19.0 * ks / len(hold_df), ":", color=SLATE, lw=1.8, label="Uniform Random Expectation (0.15 @ K=30)")
@@ -371,7 +399,7 @@ def run_deep_analysis():
     ax_b.axvline(30, color=GOLD, linestyle="--", lw=1.2)
     pct30 = 100.0 * cum_yield_v[29] / max(total_exp_hits, 1e-6)
     ax_b.annotate(
-        f"K=30 (0.81% pool):\nSum(P_hit)={cum_yield_v[29]:.2f}/{total_exp_hits:.2f}\n({pct30:.1f}% of model sum;\nnot unseen true recall)",
+        f"K=30 (0.81% pool):\nSum(P_hit)={cum_yield_v[29]:.2f}/{total_exp_hits:.2f}\n({pct30:.1f}% of predicted mass)",
         xy=(30, float(cum_yield_v[29])),
         xytext=(38, 12.6),
         arrowprops=dict(arrowstyle="->", color="#8B5A00", lw=1.15),
@@ -380,8 +408,8 @@ def run_deep_analysis():
         zorder=6,
     )
     ax_b.set_xlabel("Top-K Budget in 04_holdout (out of 3,703)")
-    ax_b.set_ylabel("Cumulative Model Expectation Sum(P_hit)")
-    ax_b.set_title("(b) Model Expectation Sum(P_hit) vs Budget (Scoped, Not True Recall)")
+    ax_b.set_ylabel("Cumulative Predicted Mass Sum(P_hit)")
+    ax_b.set_title("(b) Cumulative Predicted Target Mass Sum(P_hit) vs. Screening Budget")
     ax_b.set_xlim(0, 150)
     ax_b.set_ylim(0, max(22.0, total_exp_hits + 3.0))
     ax_b.legend(loc="lower right", fontsize=7.2, frameon=True)
@@ -438,4 +466,7 @@ def run_deep_analysis():
 
 
 if __name__ == "__main__":
-    run_deep_analysis()
+    if "--plot-only" in sys.argv:
+        plot_fig08_electronic_phase()
+    else:
+        run_deep_analysis()

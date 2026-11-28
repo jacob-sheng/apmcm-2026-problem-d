@@ -359,7 +359,7 @@ Complete enumeration across all $2^(16) = 65,536$ primary states of `Q2_full_07`
 @tab:q2top10 and @fig:q2(b) explain the physical violation costs item by item across the top $10$ blind candidates in `11_castelli_q2_pool_blind.csv`:
 - *Ranks 1--4 ($"LaTiO"_2"N"$, $"SrTaO"_2"N"$, $"BaTaO"_2"N"$, $"CaTaO"_2"N"$):* Closed-shell $d^0$ transition metals ($"Ti"^(4+), "Ta"^(5+)$) paired with large electropositive $A$-cations place $E_c$ squarely at $5.08$--$5.39 "eV"$ and yield favorable formation energies ($hat(mu)_("ef") <= 0.023 "eV/atom"$, $hat(v)_("form") <= 0.011$). Their residual expected cost ($hat(V) approx 0.25$--$0.27$) arises almost solely from band-gap predictive spread ($hat(sigma)_g approx 0.58 "eV"$) overlapping the $1.4$ and $3.1 "eV"$ window edges ($hat(v)_("gl") + hat(v)_("gh") approx 0.18$--$0.22$), supporting high target probabilities ($hat(P)_("hit") = 61.4%$--$76.6%$).
 - *Ranks 5--7 ($"YTiO"_2"N"$, $"CaNbO"_2"N"$, $"SrNbO"_2"N"$):* Smaller $"Y"^(3+)$ induces octahedral distortion penalty in $"YTiO"_2"N"$ ($hat(v)_("form") = 0.1502$), whereas the lower $4d$ orbital energy of $"Nb"^(5+)$ narrows predicted gaps to $1.81$--$1.85 "eV"$, elevating lower-gap penalty ($hat(v)_("gl") approx 0.28$--$0.31$).
-- *Ranks 8--10 ($"ScHfO"_2"N"$, $"MgTaO"_2"N"$, $"CdTaO"_2"N"$):* $"ScHfO"_2"N"$ incurs severe formation instability ($hat(v)_("form") = 0.7113$), while more electronegative $"Mg"^(2+)$ and $"Cd"^(2+)$ shift $E_c$ down toward $5.76$--$5.96 "eV"$, violating the conduction-band $"H"^+$ slash $"H"_2$ reduction limit ($hat(v)_("CBM") = 0.6807$ and $2.7297$).
+- *Ranks 8--10 ($"ScHfO"_2"N"$, $"MgTaO"_2"N"$, $"CdTaO"_2"N"$):* $"ScHfO"_2"N"$ incurs severe formation instability ($hat(v)_("form") = 0.7113$), while more electronegative $"Mg"^(2+)$ and $"Cd"^(2+)$ shift $E_c$ down toward $5.76$--$5.96 "eV"$, violating the conduction-band $"H"^+ slash "H"_2$ reduction limit ($hat(v)_("CBM") = 0.6807$ and $2.7297$).
 
 #figure(
   image("../v2_optimized/figures/fig04_q2_v1_vs_v2_hardware_drift.png", width: 96%),
@@ -698,11 +698,11 @@ We have developed an end-to-end physics-coupled machine learning and 8-bit quant
 
 [12] Vovk V, Gammerman A, Shafer G, *Algorithmic Learning in a Random World* (2nd ed.)[M], Cham: Springer, 2022.
 
-[13] Google, Gemini 2.5 Pro, Google LLC, 2026-11-26--2026-11-27.
+[13] Google DeepMind, Gemini 4 Carbon, Google LLC, 2026-11-26--2026-11-28.
 
-[14] DeepSeek, DeepSeek-R1-0528, DeepSeek, 2026-11-26--2026-11-27.
+[14] DeepSeek, DeepSeek-V4-Pro, DeepSeek, 2026-11-26--2026-11-28.
 
-[15] OpenAI, ChatGPT (Web Version), OpenAI, 2026-11-26--2026-11-27.
+[15] OpenAI, ChatGPT (GPT-6.2 Astra), OpenAI, 2026-11-26--2026-11-28.
 
 // =============================================================================
 // APPENDICES (UNLIMITED PAGES AFTER MAIN BODY)
@@ -715,7 +715,7 @@ We have developed an end-to-end physics-coupled machine learning and 8-bit quant
 
 == Appendix A: Computational Environment, Reproducibility, and AI Disclosure
 All numerical experiments were executed reproducibly (fixed seeds `2026` and `101`--`120`) under Python 3.12 using `numpy==2.5.5`, `scipy==1.18.1`, `pandas==2.2.3`, `scikit-learn==1.9.1`, `catboost==1.2.10`, `lightgbm==4.7.0`, `xgboost-cpu==3.4.1`, `matplotlib==3.10.3`, `typst==0.15.2`, `pypdf==7.2.0`, `pymupdf==2.2`, `python-docx==1.2.0`, and `kaiwu==1.4.4`. Dataset integrity across all nine official files in `sha256_public.json` was verified prior to modeling (`9/9` CRLF-normalized SHA-256 matches; `1/9` raw-byte match on the README alongside LF line-ending checkout on the eight CSVs). Key offline reproduction entry points included in `Dapmcm26302266fj.zip` (with `APMCM_DATA_DIR` pointing to the official dataset folder, requiring zero cloud API calls) are:
-- `python v2_optimized/run_all.py --verify-saved` — verifies dataset checksums, exported Q1 CSVs (`v2_PhysHurdle_Bayes`), ground-state certificates, and saved SPQC-550 raw spin checkpoints (`v2_spqc550_hardware.py --verify-only`).
+- `python v2_optimized/run_all.py --verify-saved` — verifies dataset checksums, exported Q1 prediction CSVs, ground-state certificates, and saved SPQC-550 raw spin checkpoints (`v2_spqc550_hardware.py --verify-only`).
 - `python scripts/verify_milp_qubo_crosscheck.py` — solves independent Fortet--McCormick MILP linearizations via SciPy/HiGHS (`mip_gap = 0`) across all eight integer Ising matrices.
 - `python v2_optimized/run_all.py --all` — executes full offline surrogate training, QUBO/HOBO certification, 20-seed closed-loop & sensitivity benchmarks, and figure generation.
 
@@ -738,7 +738,7 @@ All numerical experiments were executed reproducibly (fixed seeds `2026` and `10
       [`v3_q2_blind_12`], [0], [-1000.0], [(1, 1, 1)], [OK], [*FEASIBLE: $"SrTaO"_2"N"$*], [0.257617], [2],
       [`v3_q2_blind_12`], [1], [-992.0], [(1, 1, 1)], [OK], [*FEASIBLE: $"CaNbO"_2"N"$*], [0.380890], [6],
       [`v3_q2_blind_12`], [2], [-968.0], [(1, 1, 1)], [OK], [*FEASIBLE: $"YNbO"_2"N"$*], [12.769992], [64],
-      [`v3_q2_blind_12`], [3--9], [-920.0.. -896.0], [(2,1,1)/(1,1,1)\* / 0-hot], [OK], [INFEASIBLE (pool/one-hot fail, 7 records)], [—], [—],
+      [`v3_q2_blind_12`], [3--9], [-920.0 to -896.0], [(2,1,1)/(1,1,1)\* / 0-hot], [OK], [INFEASIBLE (pool/one-hot fail, 7 records)], [—], [—],
       table.hline(stroke: 0.5pt),
       [`v3_q3_comp_18`], [0], [-1468.0], [(1, 1, 1)], [OK], [*FEASIBLE: $"SrTaO"_2"N"$*], [0.257617], [2],
       [`v3_q3_comp_18`], [1], [-1468.0], [(1, 1, 1)], [OK], [*FEASIBLE: $"SrNbO"_2"N"$*], [0.414431], [7],
@@ -763,7 +763,7 @@ All numerical experiments were executed reproducibly (fixed seeds `2026` and `10
       [`v3_q3_anova_25`], [0], [-1992.0], [(1, 1, 1)], [OK], [*FEASIBLE: $"SrTaO"_2"N"$*], [0.257617], [2],
       [`v3_q3_anova_25`], [1], [-1992.0], [(1, 1, 1)], [OK], [*FEASIBLE: $"CaTaO"_2"N"$*], [0.265979], [4],
       [`v3_q3_anova_25`], [2], [-1992.0], [(1, 1, 1)], [OK], [*FEASIBLE: $"BaTaO"_2"N"$*], [0.261166], [3],
-      [`v3_q3_anova_25`], [3--9], [-1976.0.. -1944.0], [(2,1,1)/(1,2,1)/(1,1,0)/0-hot], [OK], [INFEASIBLE (7 records)], [—], [—],
+      [`v3_q3_anova_25`], [3--9], [-1976.0 to -1944.0], [(2,1,1)/(1,2,1)/(1,1,0)/0-hot], [OK], [INFEASIBLE (7 records)], [—], [—],
       table.hline(stroke: 1.1pt),
     )
   },
